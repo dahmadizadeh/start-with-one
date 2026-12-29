@@ -1,0 +1,6 @@
+{
+  "name": "start-with-one",
+  "description": "Tools for finding one customer and building what they need.",
+  "owner": { "name": "Daniel Ahmadizadeh" },
+  "plugins": [{ "name": "start-with-one", "source": "./plugins/start-with-one", "description": "Go from an idea to a live web app, starting with one real person who has the problem." }]
+}
