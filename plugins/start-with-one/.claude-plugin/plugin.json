@@ -1,8 +1,8 @@
 {
   "name": "start-with-one",
   "displayName": "Start With One",
-  "version": "0.3.0",
-  "description": "Go from an idea to a live web app, starting with one real person who has the problem.",
+  "version": "0.4.0",
+  "description": "Go from an idea to a live web app, then get it to one real person who needs it.",
   "author": { "name": "Daniel Ahmadizadeh", "url": "https://www.danielahmadizadeh.com" },
   "homepage": "https://www.danielahmadizadeh.com",
   "keywords": ["startup", "students", "starter", "customer-discovery", "nextjs", "supabase"]

@@ -1,6 +1,6 @@
 # Start With One
 
-Go from an idea to a live web app, starting with one real person who has the problem.
+Go from an idea to a live web app, then get it to one real person who needs it.
 
 This is a pack for [Claude Code](https://code.claude.com). It gives Claude a working starter app and the steps for building, launching and learning from it, so someone who has never coded can do it by talking.
 
@@ -17,7 +17,7 @@ Then open an empty folder, run `claude`, and type `/start-with-one:start`.
 
 | Type this | What it does |
 |---|---|
-| `/start-with-one:start` | Asks who your One is, makes the app and builds the first thing |
+| `/start-with-one:start` | Asks what you want to make, sets up the app and builds the first thing |
 | `/start-with-one:launch` | Privacy page, terms, final checks, and going live after you say yes |
 | `/start-with-one:google-login` | Walks you through "Continue with Google", one screen at a time |
 | `/start-with-one:calls` | Gets you ready to talk to a user, lets you practice, and scores the call after |
