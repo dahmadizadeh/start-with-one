@@ -13,7 +13,7 @@ If the Start With One tools are connected (`find_people_saying_the_pain`, `run_r
 Without it: list ten people they already know who might have the problem, and pick the one they could call today.
 
 ## Before a conversation
-Write five questions about the past, not the future. "Tell me about the last time this happened." "What did you do about it?" "What did that cost you?" Never "Would you use this?"
+Write five questions about the past, not the future. "Tell me about the last time this happened." "What did you do about it?" "What did that cost you?" Never "Would you use this?" The `calls` skill can help them practice first and score the call after.
 
 ## After one
 Ask what the person said, in their own words. Add it in `/admin`. Then say honestly what it proves. Compliments prove nothing. Money, time or an introduction does.

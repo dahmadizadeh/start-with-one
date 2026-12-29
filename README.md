@@ -20,6 +20,7 @@ Then open an empty folder, run `claude`, and type `/start-with-one:start`.
 | `/start-with-one:start` | Asks who your One is, makes the app and builds the first thing |
 | `/start-with-one:launch` | Privacy page, terms, final checks, and going live after you say yes |
 | `/start-with-one:google-login` | Walks you through "Continue with Google", one screen at a time |
+| `/start-with-one:calls` | Gets you ready to talk to a user, lets you practice, and scores the call after |
 | `/start-with-one:road` | Who's using it, who went quiet, and what to do next |
 | `/start-with-one:add-mcp` | Lets Claude use your app |
 
