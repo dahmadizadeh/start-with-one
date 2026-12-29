@@ -34,7 +34,7 @@ export default function Privacy() {
       <h2>In your browser</h2>
       <p>A cookie keeps you logged in.{services.posthog && " Your browser also keeps a random visitor number, so we can count visits."}</p>
       <h2>How long we keep it, and deleting it</h2>
-      <p>We keep it while you have an account. You can delete your account inside {name}, which removes your login and what&apos;s saved with it. Backups and records at the companies above can take longer to clear. For anything else, write to {contact ? <a href={`mailto:${contact}`}>{contact}</a> : "[contact]"}.</p>
+      <p>We keep it while you have an account. You can delete your account inside {name}, which removes your login and what&apos;s saved with it. Backups can take longer to clear.{services.posthog && " Usage records at PostHog aren't deleted with your account. They hold an account number, not your name. Write to us and we'll delete those too."} For anything else, write to {contact ? <a href={`mailto:${contact}`}>{contact}</a> : "[contact]"}.</p>
     </PublicFrame>
   );
 }

@@ -25,7 +25,8 @@ Pick a short name together. If the current folder has files in it, make a new fo
 
 ```
 node "${CLAUDE_PLUGIN_ROOT}/scripts/new.mjs" <folder> "<App name>"
-cd <folder> && npm ci --ignore-scripts
+cd <folder>
+npm ci --ignore-scripts
 ```
 
 Read the new app's `AGENTS.md` and follow it from here on. Fill in `src/app.config.ts` with the name, promise and description, using the One's own words. Leave `legal.reviewed` as `false`.
@@ -37,14 +38,17 @@ Ask: "Would <the One> know what to do on this page?" Fix what they say.
 
 ## 5. Connect the real services
 Only when they like what they see. One at a time, with a sentence on why each is needed:
-- **Supabase** for accounts and data. They create a free account and project. Put the URL and publishable key in `.env.local`. Show them what `supabase/migrations/0001_start.sql` does, then run it once they say yes.
+- **Supabase** for accounts and data. They create a free account and project.
+  1. Copy `.env.example` to `.env.local` and open it for them in a text editor, because it's a hidden file. They paste in the project's URL and publishable key, from Project Settings, API keys.
+  2. Connect Claude to **this project only**. The project's id is the first part of its URL, before `.supabase.co`. In the app's folder run `claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp?project_ref=<id>"`. Then they close Claude, open it again in the app's folder with `claude --continue`, type `/mcp` and log in to supabase. Never connect it without `project_ref`, or it can change every project they own.
+  3. Show them what `supabase/migrations/0001_start.sql` does, then run it once they say yes.
 - **PostHog** to see what people use. Turn on session replay in its project settings.
 - **Vercel** to put it online.
 
 Never ask for a secret key or password in the chat. Tell them which line of `.env.local` to paste it into themselves.
 Before every database change, say which project it's going to and check it's this app's, not another one they own.
 
-When someone's own account exists, run `npm run make-admin -- <their email>`.
+To open `/admin` with real data, they sign up in the app first. Then they paste the project's secret key into the `SUPABASE_SECRET_KEY` line of `.env.local` themselves, and you run `npm run make-admin -- <their email>`. That key can read everything, so it stays on this computer.
 
 ## 6. What's next
 Offer the `launch` skill to put it online. End every session with one next step, about a person, not a feature.

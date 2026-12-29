@@ -1,10 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { logOut } from "@/app/account";
 import config from "@/app.config";
 import type { Person } from "@/lib/person";
 import { GiveFeedback, OneQuestion } from "./Feedback";
-import { LoggedIn } from "./Usage";
+import { LoggedIn, LogOut } from "./Usage";
 
 /** Pages anyone can open. */
 export function PublicFrame({ children, narrow }: { children: ReactNode; narrow?: boolean }) {
@@ -24,7 +23,7 @@ export function AppFrame({ person, children }: { person: Person; children: React
       {person.preview && <p className="preview">This is a preview with example people. Nothing is saved until you connect a database.</p>}
       <header className="top">
         <Link className="logo" href="/app">{config.name}</Link>
-        <nav>{person.admin && <Link className="link" href="/admin">Road to One</Link>}<GiveFeedback /><form action={logOut}><button className="btn plain small">Log out</button></form></nav>
+        <nav>{person.admin && <Link className="link" href="/admin">Road to One</Link>}<GiveFeedback /><LogOut /></nav>
       </header>
       <main>{children}</main>
       <OneQuestion />

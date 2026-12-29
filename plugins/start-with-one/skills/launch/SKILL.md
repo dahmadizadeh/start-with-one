@@ -25,12 +25,20 @@ Run `npm run launch-check` first. It lists what's ready and what isn't. Work dow
 ## Email
 Supabase's built-in email is for testing and won't reach most people. Before strangers sign up with a password, connect an email service in Supabase under Authentication, Emails. This usually needs a domain they own. Google sign-in works without it.
 
+Once it's connected, change two templates under Authentication, Emails, so an email app that checks links can't use them up first. In each, replace `{{ .ConfirmationURL }}` in the link:
+- **Confirm sign up:** `{{ .SiteURL }}/confirm?token_hash={{ .TokenHash }}`
+- **Reset password:** `{{ .SiteURL }}/reset?token_hash={{ .TokenHash }}`
+
+Then test both with a real email address.
+
 ## Going live
 1. Run `npm run check` and `npm run build`. Both must pass.
-2. Add the settings to Vercel, for Production. **Never add `SUPABASE_SECRET_KEY`.** Tell them if anything costs money.
+2. Add the settings to Vercel, for Production. **Never add `SUPABASE_SECRET_KEY`.** Tell them if anything costs money. Vercel's free plan is for personal, non-commercial use, so an app that charges people needs a paid plan.
 3. Say what will become public and at what address, and ask for a clear yes. Then deploy.
-4. In Supabase, under Authentication, URL Configuration, set the site address and allow `https://<address>/**`.
+4. In Supabase, under Authentication, URL Configuration, set the site address and allow both `https://<address>/**` and `http://localhost:3000/**`.
 5. Run `npm run launch-check -- https://<address>`. Then sign up as a stranger would, in a private window, and check that feedback shows up in `/admin`.
-6. Only say it's live once you've seen it work.
+6. Make Claude's database connection read-only, now that real people's data is in it: add `&read_only=true` to the supabase address in the app's `.mcp.json`. Take it off only while making a change they've agreed to.
+7. Tell them Supabase can pause a free project after about a week with little use. If the app stops working, they can restore it from the Supabase dashboard. A paid plan doesn't pause.
+8. Only say it's live once you've seen it work.
 
 Then: "Who's the first person you'll send this to?" It should be their One.

@@ -25,7 +25,7 @@ describe("what's counted never says who or what", () => {
   it("keeps the kind of page and drops the rest", () => {
     expect(["/", "/app/invoice-9f3a", "/secret/x", "/reset?code=abc"].map(pageOf)).toEqual(["/", "/app/[id]", "/other", "/reset"]);
     expect(cleanUrl("https://a.com/confirm?code=abc&utm_source=x", "https://a.com")).toBe("https://a.com/confirm?utm_source=x");
-    expect(cleanEvent({ title: "Ana's invoice", value: 'bad "Ana"', $pathname: "/app/ana" }, "https://a.com")).toEqual({ title: "", value: "bad \u2026", $pathname: "/app/[id]" });
+    expect(cleanEvent({ title: "Ana's invoice", value: "No customer called Ana Smith (ana@x.com)", $pathname: "/app/ana" }, "https://a.com")).toEqual({ title: "", value: "Message hidden", $pathname: "/app/[id]" });
     expect([maskAttribute("alt", "Ana"), maskAttribute("class", "card")]).toEqual(["", "card"]);
   });
   it("checks feedback, and asks at most once a month", () => {

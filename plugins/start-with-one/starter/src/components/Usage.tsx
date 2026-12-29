@@ -2,7 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { analyticsOn, browserSaysNo, identify, optedOut, setCounting, trackPage } from "@/lib/analytics";
+import { logOut } from "@/app/account";
+import { analyticsOn, browserSaysNo, forgetPerson, identify, optedOut, setCounting, trackPage } from "@/lib/analytics";
 
 /** Counts each page once, by kind. */
 export function PageViews() {
@@ -16,6 +17,9 @@ export function LoggedIn({ id, admin }: { id: string; admin: boolean }) {
   useEffect(() => { identify(id, { admin }); }, [id, admin]);
   return null;
 }
+
+/** Logging out also forgets them in this browser, so the next person on it isn't mixed up with them. */
+export const LogOut = () => <form action={logOut} onSubmit={forgetPerson}><button className="btn plain small">Log out</button></form>;
 
 /** On the privacy page: anyone can say no. */
 export function CountingChoice() {

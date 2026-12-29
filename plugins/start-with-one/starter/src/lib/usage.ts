@@ -23,14 +23,14 @@ export function cleanUrl(url: string, home: string): string {
   } catch { return ""; }
 }
 
-/** Errors can quote what someone wrote, such as a broken reply. Keep the shape, drop the quotes. */
-const cleanError = (s: string) => s.replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g, "\u2026").slice(0, 200);
+/** An error's message can hold a name or an email, so it never leaves. Its type and where it happened are enough to find it. */
+const HIDDEN = "Message hidden";
 
 /** Cleans everything in an event just before it leaves, whatever added it. */
 export function cleanEvent<T>(value: T, home: string, key = ""): T {
   if (typeof value === "string") {
     if (key === "title" || key === "$title") return "" as T;
-    if (key === "value" || key === "$exception_message") return cleanError(value) as T;
+    if (key === "value" || key === "$exception_message") return HIDDEN as T;
     if (/pathname$/.test(key)) return (value.startsWith("/") ? pageOf(value) : "") as T;
     return (/^(https?|blob):/.test(value) ? cleanUrl(value, home) : value) as T;
   }

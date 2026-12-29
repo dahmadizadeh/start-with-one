@@ -25,6 +25,6 @@ Then open an empty folder, run `claude`, and type `/start-with-one:start`.
 
 The starter app has accounts, a database where each person's data is private, feedback, privacy-safe analytics, a privacy page and terms built from what the app really does, and `/admin`, the Road to One. It uses Next.js, Supabase, Vercel and PostHog, and you make your own account with each.
 
-It connects Claude to Supabase, Vercel and PostHog. Each one asks you to log in the first time, and you can skip any of them. The pack itself collects nothing.
+It connects Claude to Vercel and PostHog, and later to Supabase, but only to the one project your app uses. Each asks you to log in the first time, and you can skip any of them. The pack itself collects nothing.
 
 The legal pages are careful drafts, not legal advice.
