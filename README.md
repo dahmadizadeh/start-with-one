@@ -22,6 +22,7 @@ Then open an empty folder, run `claude`, and type `/start-with-one:start`.
 | `/start-with-one:google-login` | Walks you through "Continue with Google", one screen at a time |
 | `/start-with-one:calls` | Gets you ready to talk to a user, lets you practice, and scores the call after |
 | `/start-with-one:road` | Who's using it, who went quiet, and what to do next |
+| `/start-with-one:gtm` | Plans how to get users: who to sell to, which channels and events to try, who to contact or invite to dinner. Drafts the messages, and learns from your calls |
 | `/start-with-one:add-mcp` | Lets Claude use your app |
 
 The starter app has accounts, a database where each person's data is private, feedback, privacy-safe analytics, a privacy page and terms built from what the app really does, and `/admin`, the Road to One. It uses Next.js, Supabase, Vercel and PostHog, and you make your own account with each.

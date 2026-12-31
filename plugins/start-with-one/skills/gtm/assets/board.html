@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GTM board</title>
+<meta name="claude:search" content="A private go-to-market board for one project. Shows what to do next, the people to contact with a ready message for each, the market from widest to first customers, channels being tested, events, a dinner guest list, and what calls taught. The owner marks people as sent, replied or customer. White page with a large teal market funnel. Also known as an outreach tracker or simple CRM.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9eeee);--mute:light-dark(#5a6166,#9fabad);--teal:light-dark(#0b5d63,#5cc0c4);--on:light-dark(#fff,#06282b);--wash:light-dark(#e3f0ef,#13282b);--line:light-dark(#d5dadb,#2a3638);--red:light-dark(#a3341c,#ff9a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}a{color:var(--teal)}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+header{background:var(--wash)}h1,h2,.n{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:0 0 12px}h2{font-size:28px;line-height:1.2;margin:0 0 14px}h3{font-size:18px;margin:0;line-height:1.35}
+p{margin:0 0 10px;max-width:70ch}ul,ol{margin:0;padding-left:20px}li{margin:6px 0}.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:10px}.goal b{font:400 30px/1.1 "Libre Caslon Text",Georgia,serif;color:var(--teal)}.goal span{display:block;font-size:14px}.mute{color:var(--mute);font-size:14px}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:36px;align-items:start}
+.fun{display:grid;gap:8px}.fun div{background:var(--teal);color:var(--on);padding:12px 16px;border-radius:4px}.fun b{display:block;font:400 28px/1.15 "Libre Caslon Text",Georgia,serif}.fun span{font-size:14px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);display:flex;gap:22px;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 0;min-height:44px;border-bottom:3px solid transparent}nav a[aria-current]{border-color:var(--teal);font-weight:600}
+button,select,input,.btn{font:500 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+input,select{font-size:16px}button{cursor:pointer}.btn{display:inline-flex;align-items:center;text-decoration:none}.main{background:var(--teal);color:var(--on);border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}#q{flex:1 1 200px}
+.person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.msg{white-space:pre-wrap;background:var(--wash);border-radius:6px;padding:14px 16px;margin:0 0 10px}.acts{display:flex;flex-wrap:wrap;gap:8px}
+.row{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px}
+.tag{font-weight:600;color:var(--teal)}.stop{color:var(--red)}#msg{min-height:24px;margin:8px 0 0}
+section[hidden]{display:none}section h2:not(:first-child){margin-top:44px}
+@media(max-width:760px){.two,.person,.row{grid-template-columns:minmax(0,1fr)}.two{gap:20px}}
+</style></head><body>
+<header class="band"><h1 id="title">GTM board</h1><div class="two"><div><p id="pos"></p><p class="mute" id="meta"></p><div id="goal"></div></div><div><h3>Do this next</h3><ol id="next"></ol></div></div><p id="msg" role="status">Loading…</p></header>
+<nav aria-label="Sections"><a href="#people">People</a><a href="#market">Market</a><a href="#in-person">In person</a><a href="#calls">What we learned</a></nav>
+<main class="band">
+<section id="s-people"><div class="bar"><input id="q" type="search" placeholder="Search people" aria-label="Search people"><select id="f" aria-label="Show"></select><button id="csv" hidden>LinkedIn list (CSV)</button></div><p class="mute" id="count"></p><div id="list"></div></section>
+<section id="s-market" hidden><h2>From everyone to the first few</h2><div class="fun" id="size"></div><h2>Channels</h2><div id="channels"></div></section>
+<section id="s-in-person" hidden><h2>Events</h2><div id="events"></div><h2 id="dt">Dinner</h2><div id="dinner"></div></section>
+<section id="s-calls" hidden><h2>What changed because of calls</h2><div id="learned"></div><h2>Calls</h2><div id="calls"></div></section>
+</main>
+<script type="application/json" id="seed">null</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),web=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const ST={ready:'Ready to send',sent:'Sent',replied:'Replied',call:'Call booked or done',customer:'Customer',later:'Later',no:'No, don\'t contact'},CH={email:'Email',linkedin:'LinkedIn',other:'Other'};
+let db=null,dl=null,main={},people=[],calls=[],q='',f='ready',saving={};
+const say=t=>{$('msg').textContent=t};
+const row=(a,b)=>`<div class="row"><div>${a}</div><div>${b}</div></div>`,none=t=>`<p class="mute">${t}</p>`,line=(k,v)=>v?`<p><b>${k}</b> ${esc(v)}</p>`:'';
+$('f').innerHTML='<option value="all">Everyone</option>'+Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('f').value=f;
+const shown=()=>people.filter(p=>(f==='all'||(p.status||'ready')===f)&&(!q||[p.name,p.company,p.role,p.city,p.said].join(' ').toLowerCase().includes(q))).sort((a,b)=>(a.order||99)-(b.order||99));
+function person(p){const id=esc(p.id),li=web(p.linkedin),dr=web(p.draft),src=web(p.source);
+ return `<article class="person"><div><h3>${esc(p.name)}</h3><p class="mute">${[p.role,p.company,p.city].filter(Boolean).map(esc).join(', ')}</p><p>${esc(p.said)}${src?` <a href="${src}" target="_blank" rel="noopener">Source</a>`:''}</p>${p.note?`<p class="stop">${esc(p.note)}</p>`:''}${p.status==='sent'&&p.followUpAt?`<p class="mute">Follow up once on ${esc(new Date(p.followUpAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</p>`:''}${p.intensity?`<p class="mute">Intensity ${esc(p.intensity)} of 5</p>`:''}</div><div>${p.message?`<div class="msg">${esc(p.message)}</div>`:''}<div class="acts">${dr&&(p.status||'ready')==='ready'?`<a class="btn main" href="${dr}" target="_blank" rel="noopener">Open the draft</a>`:''}${p.message?`<button data-copy="${id}">Copy message</button>`:''}${li?`<a class="btn" href="${li}" target="_blank" rel="noopener">LinkedIn</a>`:''}<select id="st-${id}" data-id="${id}" aria-label="Status for ${esc(p.name)}" ${db?'':'disabled'}>${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===(p.status||'ready')?' selected':''}>${v}</option>`).join('')}</select></div></div></article>`}
+function drawPeople(){const s=shown(),n=k=>people.filter(p=>(p.status||'ready')===k).length;
+ $('count').textContent=`${s.length} shown. ${Object.keys(ST).filter(n).map(k=>`${n(k)} ${ST[k].toLowerCase()}`).join(', ')}.`;
+ if($('list').contains(document.activeElement)&&document.activeElement.tagName==='SELECT')document.activeElement.blur();
+ $('list').innerHTML=s.map(person).join('')||none(people.length?'Nobody here. Change the filter to see others.':'No people yet. Ask Claude to find the first ones.');dinner()}
+function dinner(){const d=main.dinner,g=people.filter(p=>p.dinner).sort((a,b)=>(a.order||99)-(b.order||99));
+ $('dt').textContent=d?.title||'Dinner';
+ $('dinner').innerHTML=d?line('Where',d.city)+line('When',d.when)+line('Question for the table',d.question)+line('Budget',d.budget)+(d.invite?`<div class="msg">${esc(d.invite)}</div>`:'')+g.map(p=>row(`<h3>${esc(p.name)}</h3><span class="mute">${esc(p.city||'City not found')}</span>`,`${esc(p.company)}. ${esc(p.said)}`)).join(''):none('No dinner planned yet.')}
+function draw(){const m=main;
+ $('title').textContent=m.project?`${m.project} GTM board`:'GTM board';$('pos').textContent=m.positioning||'';
+ $('meta').textContent=[m.kind,m.buyer&&`Buyer: ${m.buyer}`,m.approach&&`Approach: ${m.approach}`,m.updated&&`Updated ${m.updated}`].filter(Boolean).join(' · ');
+ $('next').innerHTML=(m.next||[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Ask Claude to run the GTM skill.</li>';
+ const g=m.goal;$('goal').innerHTML=g?`<h3>${esc(g.text)}${g.by?`, by ${esc(g.by)}`:''}</h3><div class="goal">${(g.steps||[]).map(x=>`<div><b>${esc(x.actual??0)}</b> of ${esc(x.target)}<span>${esc(x.label)}${x.guess?' (guess)':''}</span></div>`).join('')}</div>`:'';
+ const z=m.size||[];$('size').innerHTML=z.map((x,i)=>`<div style="width:${100-i*(60/Math.max(1,z.length-1))}%"><b>${esc(typeof x.count==='number'?x.count.toLocaleString('en-US'):x.count)}</b><span>${esc(x.label)}</span></div>${x.note?`<p class="mute">${esc(x.note)}</p>`:''}`).join('')||none('Not counted yet.');
+ $('channels').innerHTML=(m.channels||[]).map(c=>row(`<h3>${esc(c.name)}</h3><span class="tag">${esc(c.status)}</span>`,line('Test:',c.test)+line('Cost:',c.cost)+line('Stop if:',c.stop))).join('')||none('No channels chosen yet.');
+ $('events').innerHTML=(m.events||[]).map(e=>row(`<h3>${esc(e.when)}</h3><span class="tag">${esc(e.call)}</span>`,`<b>${web(e.url)?`<a href="${web(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a>`:esc(e.name)}</b>, ${esc(e.where)}<br>${esc(e.why)}`)).join('')||none('No events yet.');
+ $('learned').innerHTML=(m.learned||[]).map(l=>row(`<h3>${esc(l.date)}</h3>`,line('Heard:',l.heard)+line('Changed:',l.changed))).join('')||none('Nothing yet. This fills in after the first calls.');dinner()}
+function drawCalls(){$('calls').innerHTML=calls.sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(c=>row(`<h3>${esc(c.person)}</h3><span class="mute">${esc(c.date)}</span><br><span class="tag">${esc(c.intensity)} of 5, ${esc(c.outcome)}</span>`,line('Their words:',c.words)+line('Trigger:',c.trigger)+line('Today:',c.workaround)+line('Worry:',c.objection)+line('Gave:',c.gave))).join('')||none('No calls yet.')}
+function show(){const h=location.hash.slice(1),v=['people','market','in-person','calls'].includes(h)?h:'people';document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='s-'+v);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',show);show();
+$('q').addEventListener('input',e=>{q=e.target.value.toLowerCase();drawPeople()});$('f').addEventListener('change',e=>{f=e.target.value;drawPeople()});
+$('list').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const p=people.find(x=>x.id===b.dataset.copy);try{await navigator.clipboard.writeText(p.message);b.textContent='Copied'}catch{b.textContent='Select it and copy'}setTimeout(()=>b.textContent='Copy message',1800)});
+$('list').addEventListener('change',async e=>{const id=e.target.dataset.id,s=e.target.value,p=people.find(x=>x.id===id);if(!p||!db||saving[id])return;saving[id]=1;try{const now=new Date(),u={status:s,changed:now.toISOString()};if(s==='sent'&&!p.sentAt){u.sentAt=now.toISOString();u.followUpAt=new Date(+now+7*864e5).toISOString()}await db.doc('people/'+id).update(u);say(`${p.name}: ${ST[s].toLowerCase()}.`)}catch{say("That didn't save. Try again.")}finally{delete saving[id];drawPeople()}});
+$('csv').addEventListener('click',async()=>{const c=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'},r=people.filter(p=>web(p.linkedin)&&p.channel==='linkedin'&&(p.status||'ready')==='ready');if(!r.length)return say('Nobody is waiting for a LinkedIn message.');
+ const t=[['name','company','linkedin_url','message'],...r.map(p=>[p.name,p.company,p.linkedin,p.message])].map(x=>x.map(c).join(',')).join('\r\n');try{await dl.save({filename:'linkedin.csv',data:t});say(`Saved ${r.length} people.`)}catch{say('The file was not saved.')}});
+(async()=>{let seed=null;try{seed=JSON.parse($('seed').textContent)}catch{}
+ const slow=setTimeout(()=>say("The board hasn't loaded. Reload the page, and check you're signed in."),10000);
+ if(seed){clearTimeout(slow);main=seed.main||{};people=seed.people||[];calls=seed.calls||[];say('Read-only copy. Ask Claude to update it.');draw();drawPeople();drawCalls();return}
+ try{db=await window.claude?.use?.('db')}catch{}
+ const bad=()=>{clearTimeout(slow);say("The board couldn't load. Reload the page to try again.")};if(!db)return bad();
+ const ok=()=>{clearTimeout(slow);if($('msg').textContent==='Loading…')say('')};
+ db.doc('board/main').onSnapshot(s=>{main=s.exists?s.data():{};ok();draw()},bad);
+ db.collection('people').onSnapshot(s=>{people=s.docs.map(d=>({...d.data(),id:d.id}));ok();drawPeople()},bad);
+ db.collection('calls').onSnapshot(s=>{calls=s.docs.map(d=>({...d.data(),id:d.id}));drawCalls()},bad);
+ try{dl=await window.claude.use('downloads')}catch{}$('csv').hidden=!dl})();
+}
+</script></body></html>
